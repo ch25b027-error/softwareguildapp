@@ -7,8 +7,6 @@ import Newscard from "./newscard"
 
 
 
-
-
 const Homepage = () => {
 
   const [news, setNews] = useState([]);

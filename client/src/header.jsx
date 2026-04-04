@@ -1,10 +1,10 @@
 import React, {useState} from 'react'
 import { Box, Heading, HStack, Spacer, Button, VStack, Input } from "@chakra-ui/react";
 import { signupUser, loginUser } from './api';
-
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
-
+  const navigate = useNavigate();
   const [showSignup, setShowSignup] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
 
@@ -18,6 +18,7 @@ const Header = () => {
       alert(data.error);
     } else {
       alert("Signup successful");
+      if (data.user && data.user.id) localStorage.setItem("userId", data.user.id);
       setShowSignup(false);
     }
   };
@@ -29,6 +30,7 @@ const Header = () => {
       alert(data.error);
     } else {
       alert("Login successful");
+      if (data.user && data.user.id) localStorage.setItem("userId", data.user.id);
       setShowLogin(false);
     }
   };
@@ -40,20 +42,14 @@ const Header = () => {
       <Heading color="gray.700" size="lg">NN</Heading>
       <Spacer/>
       <Button 
-        px={5} 
-        py={2.5} 
-        fontSize="sm"
-        fontWeight="semibold"
-        color="white"
-        rounded="full"
-        shadow="md"
+        onClick={() => window.location.href = '/saved'}
+        px={5} py={2.5} fontSize="sm" fontWeight="semibold" color="white" rounded="full" shadow="md"
         bgGradient="linear(to-br, #9B7CF4, #C58AF3, #C58AF3)" 
-        _hover={{
-        bg: "purple.600",
-        transform: "translateY(-2px)",
-        cursor: "pointer",
-        }}
-        transition="transform 0.2s">Saved</Button>
+        _hover={{ bg: "purple.600", transform: "translateY(-2px)", cursor: "pointer" }}
+        transition="transform 0.2s"
+      >
+        Saved
+      </Button>
       <Button onClick={() => {
         setShowLogin(true);
         setShowSignup(false);

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Box, Image, Text, Link, Button, VStack } from "@chakra-ui/react";
-
+import SaveNewsButton from "./saveNewsButton";
 const Newscard = ({article}) => {
   const [summary, setSummary] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,6 +29,7 @@ const Newscard = ({article}) => {
 
     setLoading(false);
   };
+
 
   
 
@@ -63,21 +64,11 @@ const Newscard = ({article}) => {
           {summary && <Text
           borderRadius="lg" p={3} bg="gray.100" borderColor="blue.200" borderWidth="1.5px">{summary}</Text>}
         <Link href={article.url} color="orange.400" fontSize="sm" fontWeight="bold" isExternal>Click for full article</Link>
-        <Button px={4} 
-        py={2} 
-        fontSize="sm"
-        fontWeight="semibold"
-        color="white"
-        rounded="full"
-        shadow="md"
-        bgGradient="linear(to-br, #9B7CF4, #C58AF3, #C58AF3)" 
-        _hover={{
-        bg: "purple.600",
-        transform: "translateY(-2px)",
-        cursor: "pointer",
-        }}
-        transition="transform 0.2s"
-        >Save</Button>
+        <SaveNewsButton 
+          articleUrl={article.url} 
+          title={article.title} 
+          imageUrl={article.image}
+        />
         </VStack>
     </Box>
   )

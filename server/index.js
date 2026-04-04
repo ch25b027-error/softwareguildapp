@@ -3,13 +3,15 @@ const cors = require("cors");
 const aiRoutes = require("./aiRoutes"); 
 const pool = require("./db");
 const authRoutes = require("./authRoutes");
+const savedRoutes = require("./savedRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/auth", authRoutes)
+app.use("/api/auth", authRoutes);
+app.use("/api/saved-news", savedRoutes);
 
 if (typeof aiRoutes === 'function' || (aiRoutes && Object.keys(aiRoutes).length > 0)) {
     app.use("/api", aiRoutes);
