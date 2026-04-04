@@ -60,8 +60,8 @@ const Newscard = ({article}) => {
           cursor: "pointer"}}
           onClick={summerize} disabled={loading}>
             {loading ? "Summarizing..." : "Click for short description"}</Button>
-          {summary && <p
-          borderRadius="lg" bg="gray.100" borderColor="blue.100" borderWidth="1px">{summary}</p>}
+          {summary && <Text
+          borderRadius="lg" p={3} bg="gray.100" borderColor="blue.200" borderWidth="1.5px">{summary}</Text>}
         <Link href={article.url} color="orange.400" fontSize="sm" fontWeight="bold" isExternal>Click for full article</Link>
         <Button px={4} 
         py={2} 

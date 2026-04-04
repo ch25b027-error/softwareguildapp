@@ -46,7 +46,7 @@ const Homepage = () => {
 
   return (
     <Box textAlign="center" >
-        <Heading color="gray.600" p={3}>Your trusted source for the latest news.<br/><Text fontSize="3xl" >||NewGenNews||</Text></Heading>
+        <Heading color="gray.700" p={3}>A News App with AI Enhanced Features.<br/><Text fontSize="3xl" >||NovaNews||</Text></Heading>
         <HStack spacing={4} p={4} justify="center" wrap="wrap">
           <Button onClick={() => setCategory("technology")}>💻Tech</Button>
           <Button onClick={() => setCategory("sports")}>⚽Sprt</Button>

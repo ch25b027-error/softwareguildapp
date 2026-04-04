@@ -1,11 +1,43 @@
-import React from 'react'
-import { Box, Heading, HStack, Spacer, Button } from "@chakra-ui/react";
+import React, {useState} from 'react'
+import { Box, Heading, HStack, Spacer, Button, VStack, Input } from "@chakra-ui/react";
+import { signupUser, loginUser } from './api';
+
 
 const Header = () => {
+
+  const [showSignup, setShowSignup] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSignup = async () => {
+    const data = await signupUser({ username, password });
+
+    if (data.error) {
+      alert(data.error);
+    } else {
+      alert("Signup successful");
+      setShowSignup(false);
+    }
+  };
+
+  const handleLogin = async () => {
+    const data = await loginUser({ username, password });
+
+    if (data.error) {
+      alert(data.error);
+    } else {
+      alert("Login successful");
+      setShowLogin(false);
+    }
+  };
+
   return (
+    <>
     <HStack bg="#fee3d4" p={3}  color="gray.50" position="sticky" zIndex={10} top={0} shadow="lg">
     
-      <Heading color="gray.700" size="lg">NGN</Heading>
+      <Heading color="gray.700" size="lg">NN</Heading>
       <Spacer/>
       <Button 
         px={5} 
@@ -22,7 +54,10 @@ const Header = () => {
         cursor: "pointer",
         }}
         transition="transform 0.2s">Saved</Button>
-      <Button 
+      <Button onClick={() => {
+        setShowLogin(true);
+        setShowSignup(false);
+      }}
         px={5} 
         py={2.5} 
         fontSize="sm"
@@ -37,7 +72,10 @@ const Header = () => {
         cursor: "pointer",
         }}
         transition="transform 0.2s">Login</Button>
-      <Button 
+      <Button onClick={() => {
+        setShowLogin(false);
+        setShowSignup(true);
+      }}
         px={5} 
         py={2.5} 
         fontSize="sm"
@@ -54,7 +92,34 @@ const Header = () => {
         transition="transform 0.2s">Signup</Button>
     
     </HStack>
-  )
-}
+
+      {showLogin && (
+        <VStack p={4} bg="white">
+          <Input placeholder="username" width="75%"  bg="gray.100" borderColor="purple.300" borderWidth={1.5} onChange={(e) => setUsername(e.target.value)} />
+          <Input placeholder="password" width="75%" bg="gray.100" borderColor="purple.300" borderWidth={1.5} type="password" onChange={(e) => setPassword(e.target.value)} />
+          <Button bg="purple.400" textColor="gray.100" 
+          _hover={{
+            bg: "purple.500",
+            cursor: "pointer",
+            transform: "translateY(-1px)"
+          }} onClick={handleLogin}>Submit Login</Button>
+        </VStack>
+      )}
+
+      {showSignup && (
+        <VStack p={4} bg="white">
+          <Input placeholder="username" width="75%"  bg="gray.100" borderColor="purple.300" borderWidth={1.5} onChange={(e) => setUsername(e.target.value)} />
+          <Input placeholder="password" width="75%"  bg="gray.100" borderColor="purple.300" borderWidth={1.5} type="password" onChange={(e) => setPassword(e.target.value)} />
+          <Button bg="purple.400" textColor="gray.100" 
+          _hover={{
+            bg: "purple.500",
+            cursor: "pointer",
+            transform: "translateY(-1px)"
+          }}onClick={handleSignup}>Submit Signup</Button>
+        </VStack>
+      )}
+      </>
+  );
+};
 
 export default Header

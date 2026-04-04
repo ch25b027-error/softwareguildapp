@@ -18,7 +18,7 @@ router.post("/summarize", async (req, res) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        message: `Summarize this in under 20 words: ${text.slice(0, 1000)}`,
+        message: `Summarize this in under 30 words(Must be under 30 words): ${text.slice(0, 1000)}`,
       }),
     });
 
