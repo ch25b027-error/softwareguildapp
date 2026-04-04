@@ -4,7 +4,7 @@ const pool = require("./db");
 const bcrypt = require("bcrypt");
 
 
-// 👉 SIGNUP
+
 router.post("/signup", async (req, res) => {
   const { username, password } = req.body;
 
@@ -23,8 +23,6 @@ router.post("/signup", async (req, res) => {
   }
 });
 
-
-// 👉 LOGIN
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
